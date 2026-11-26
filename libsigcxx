@@ -27,7 +27,25 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 v 2.0.14 || true
 v 2.3.1 || true
 
+predestiner="$predestiner preoutils"
+
 # Modifications
+
+preoutils()
+{
+	case "$v_meson" in
+		?*)
+			prerequis="ninja meson $v_meson \\ $prerequis"
+			config="meson setup constr --buildtype=release"
+			constr="ninja -C constr"
+			;;
+		*)
+			# À FAIRE: en réalité les autoconf existent encore, même en 3.8.1 (en plus d'un CMake!), mais avec juste le configure.ac. On pourrait avoir config=autogenEtConfigure.
+			config=./configure
+			constr=make
+			;;
+	esac
+}
 
 # Variables
 
@@ -40,12 +58,12 @@ archive="http://ftp.acc.umu.se/pub/gnome/sources/libsigc++/`vmaj $version`/libsi
 DPOM
 
 echo Configuration… >&2
-./configure --prefix="$dest"
+$config --prefix="$dest"
 
 echo Compilation… >&2
-make
+$constr
 
 echo Installation… >&2
-sudo make install
+sudokupy $constr install
 
 sutiliser
