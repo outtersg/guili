@@ -98,6 +98,12 @@ prepyver()
 {
 	# À FAIRE?: se limiter à ceux demandant explicitement? Il se pourrait que certains demandent un python uniquement parce qu'ils utilisent par exemple un meson en python, mais eux n'en ont pas besoin. La détection qui suit est peut-être trop inclusive.
 	egrep -q 'PYTHONPATH|sudokupy|prerequis=.*python' < "$SCRIPTS/$logiciel" || return 0
+	# Ceux qui n'ont pas python en prérequis d'exécution n'ont pas besoin de +pyx_y.
+	case "$prerequis" in
+		*python*\\*) return ;; # Prérequis de construction seulement.
+		*python*) true ;;
+		*) return ;;
+	esac
 	
 	local filtre="`decoupePrerequis "python \\ $prerequis" | grep ^python`"
 	local v="`versions -1 "$filtre"`" # À FAIRE: si aucune version d'installée, récupérer via varsPrerequis celle qui sera installée.
