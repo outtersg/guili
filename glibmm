@@ -27,17 +27,34 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 # Historique des versions gérées
 
 v 2.6.1 && prerequis="glib >= @v_maj" || true
-v 2.28.2 && modifs="putainDeLibJPEGDeMacOSX" && prerequis="make pkgconfig \\ libsigcxx >= 2 $prerequis" || true
+v 2.28.2 && modifs="putainDeLibJPEGDeMacOSX" && prerequis="pkgconfig \\ libsigcxx >= 2 $prerequis" || true
 v 2.32.0 || true
 v 2.34.1 || true
 
-predestiner="$predestiner prevglib"
+predestiner="$predestiner prevglib preoutils"
 
 # Modifications
 
 prevglib()
 {
 	remplacerPrerequis "glib >= `vmaj $version`"
+}
+
+preoutils()
+{
+	case "$v_meson" in
+		?*)
+			prerequis="ninja meson $v_meson \\ $prerequis"
+			config="meson setup constr --buildtype=release"
+			constr="ninja -C constr"
+			;;
+		*)
+			# À FAIRE: en réalité les autoconf existent encore, même en 2.90, mais avec juste le configure.ac. On pourrait avoir config=autogenEtConfigure.
+			prerequis="make \\ $prerequis"
+			config=./configure
+			constr=make
+			;;
+	esac
 }
 
 # Variables
@@ -60,12 +77,12 @@ echo Correction… >&2
 for modif in true $modifs ; do $modif ; done
 
 echo Configuration… >&2
-./configure --prefix="$dest"
+$config --prefix="$dest"
 
 echo Compilation… >&2
-make
+$constr
 
 echo Installation… >&2
-sudo make install
+sudoku $constr install
 
 sutiliser
