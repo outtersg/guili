@@ -30,6 +30,8 @@ v 2.6.1 && prerequis="glib >= @v_maj" || true
 v 2.28.2 && modifs="putainDeLibJPEGDeMacOSX" && prerequis="pkgconfig \\ libsigcxx >= 2 $prerequis" || true
 v 2.32.0 || true
 v 2.34.1 || true
+v 2.64.0 && v_meson=">= 0" || true
+v 2.90.0 || true
 
 predestiner="$predestiner prevglib preoutils"
 
