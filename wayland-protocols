@@ -26,7 +26,8 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 
 # git: pour récupérer les extensions
 # openssl: pour httpfs
-prerequis="python >= 3 meson ninja \\"
+# pkgconf non strict: pour qu'il déniche un wayland-scanner système
+prerequis="python >= 3 meson ninja pkgconf+ig+-strict \\"
 v 1.45 && modifs="pkgconfPasDansShare" || true
 v 1.49 || true
 
