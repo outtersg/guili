@@ -30,6 +30,7 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 prerequis="python >= 3 meson ninja pkgconf+ig+-strict \\"
 v 1.45 && modifs="pkgconfPasDansShare" || true
 v 1.49 || true
+v 1.50 || true
 
 archive=https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/$version/downloads/wayland-protocols-$version.tar.xz
 
