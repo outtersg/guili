@@ -31,6 +31,8 @@ v 2.3.1 || true
 
 # Variables
 
+archive="https://github.com/libsigcplusplus/libsigcplusplus/releases/download/$version/libsigc++-$version.tar.xz"
+pge $version 2.10.1 ||
 archive="http://ftp.acc.umu.se/pub/gnome/sources/libsigc++/`vmaj $version`/libsigc++-$version.tar.xz"
 
 # Préliminaires (destiner, prerequis, obtenir, modifs)
