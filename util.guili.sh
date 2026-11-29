@@ -329,14 +329,28 @@ analyserParametresInstallLsj()
 #   argOptions="+php_5_6_40"
 analyserParametresPour()
 {
+	# On ordonne les --pour, d'abord les chemins absolus (…/local/<logiciel>+<options>-<version>), ensuite les versions contraintes (<logiciel> >= <version>).
+	# En effet les chemins absolus sont impérieux, tandis que les contraintes de version ont plusieurs solutions: l'un des chemins absolus y répondra peut-être, inutile alors de chercher plus loin.
+	# D'ailleurs il serait même dangereux de chercher d'abord en général avant d'ajouter les chemins impérieux:
+	# si on installe un greffon php pour une version particulière de php, mettons php-8.0.0, et que le greffon commence (par sécurité) par s'assurer d'un --pour php, il serait tenté d'aller chercher n'importe quel php (donc la dernière en place, mettons une 8.6), et on se retrouverait avec une installation schizophrène ciblant à la fois php-8.0 et php-8.6.
+	# On transforme donc en --pour-plus-tard, en les reléguant à la fin, les --pour "contrainte". Ce n'est que quand ils reviendront sous cette forme --pour-plus-tard qu'ils deviendront inéludables, et qu'on tentera soit de les fondre dans une des versions chemins listées, soit de leur trouver une correspondance dédiée.
+	
+	local pour
+	
 	prerequisPour=
 	while [ $# -gt 0 ]
 	do
+		pour=
 		case "$1" in
-			--pour|-d) _nouveauPour "$2" ; shift ;;
-			--pour=*) _nouveauPour "`echo "$1" | cut -d = -f 2-`" ;;
+			--pour|-d) pour="$2" ; shift ;;
+			--pour=*) IFS== ; _pour_shift $1 ;;
+			--pour-plus-tard) _nouveauPour -f "$2" ;;
 		esac
 		shift
+		case "$pour" in ?*)
+			# Si _nouveauPour sort en 42, c'est une invitation à revenir plus tard. On transforme alors le paramètre en --pour-plus-tard.
+			_nouveauPour "$pour" || { [ $? = 42 ] && set -- "$@" --pour-plus-tard "$pour" ; }
+		esac
 	done
 	
 	prerequisPour="`decoupePrerequis "$prerequisPour"`" # decoupePrerequis dédoublonne et combine, par exemple si on a deux directives --pour "php >= 7" --pour "php+postgresql"
@@ -353,13 +367,21 @@ analyserParametresPour()
 	fi
 }
 
+_pour_shift()
+{
+	shift
+	pour="$*"
+	unset IFS
+}
+
 _nouveauPour()
 {
-	local p chemin
+	local p chemin force=
+	case "$1" in -f) force=1 ; shift ;; esac
 	case "$1" in
 		# Si c'est chez nous, on en fait un prérequis.
 		"$INSTALLS/"*)
-			chemin="$p"
+			chemin="$1"
 			p="`basename "$1" | sed -e 's/-\([0-9]\)/ \1/'`"
 			;;
 		# Un chemin pas chez nous: on l'ajoute juste au $PATH, histoire que le binaire soit détecté par l'éventuel configure qui suivra, mais c'est moche.
@@ -369,13 +391,26 @@ _nouveauPour()
 			;;
 		# Tout le reste est un prérequis déjà sous la bonne forme.
 		*)
+			# Si un des chemins déjà empilés répond à tous ses critères, inutile de continuer à chercher.
+			IFS=:
+			for chemin in $GUILI_TEMOINS_ENCOURS
+			do
+				unset IFS
+				if versions -lv "$chemin" "$@" | grep -q . ; then return ; fi
+			done
+			unset IFS
+			# Sinon, si $_pour_plusTard, on empile dans l'attente d'un chemin qui répondrait aux critères.
+			case "$force" in "") return 42 ;; esac
+			# Allez, désormais on n'a plus le choix: recherche active.
 			p="$1"
 			chemin="`versions -1 -f "$p"`"
 			;;
 	esac
 	
 	prerequisPour="$prerequisPour $p"
-	[ -z "$chemin" ] || GUILI_TEMOINS_ENCOURS="$GUILI_TEMOINS_ENCOURS:$chemin"
+	case "$chemin" in "") return ;; esac
+	case ":$GUILI_TEMOINS_ENCOURS:" in *:"$chemin":*) return ;; esac
+	GUILI_TEMOINS_ENCOURS="$GUILI_TEMOINS_ENCOURS:$chemin"
 }
 
 # Peut être appelé dans l'analyserParametresInstall d'un amorceur pour reporter sur son premier LSJ (ex.: nginx pour l'amorceur _nginx) les options et contraintes de version passées à l'amorceur.

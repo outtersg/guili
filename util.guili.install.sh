@@ -133,6 +133,9 @@ preutiliser()
 {
 	[ -f "$dest/$ENCOURS" -o ! -d "$dest" ] || sudoku touch "$dest/$ENCOURS"
 	
+	# Inutile d'en rajouter si on fait plusieurs greffons d'affilée.
+	case "$GUILI_TEMOINS_ENCOURS:" in *:"$dest":*) return ;; esac
+	
 	# Si on préutilise, on considère notre logiciel complet pour cette exécution, et tout ce qui arrivera en-dessous (ex.: des greffons) pourra nous voir comme terminés.
 	export GUILI_TEMOINS_ENCOURS="$GUILI_TEMOINS_ENCOURS:$dest"
 }
