@@ -176,6 +176,34 @@ filtrerVersions()
 	done
 }
 
+# expr sur numéro de version.
+# À FAIRE?: mutualiser avec vminplus1() dans go?
+vexpr()
+{
+	local v n
+	unset IFS
+	while [ $# -gt 0 ]
+	do
+		n=$1
+		shift
+		while true
+		do
+			case "$1" in
+				+1) n=$((n+1)) ;;
+				-1) n=$((n-1)) ;;
+				[-+][0-9]*) eval "n=\$((n$1))" ;;
+				*) break ;;
+			esac
+			shift
+		done
+		case "$v" in
+			"") v=$n ;;
+			*)  v=$v.$n ;;
+		esac
+	done
+	printf %s $v
+}
+
 # Renvoie la version maximale donnée par une plage, si une limite haute est donnée.
 # Ex.:
 #   vmax ">= 5.4" "< 6" "< 5.7" "< 6"
