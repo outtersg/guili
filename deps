@@ -2,32 +2,41 @@
 # Ex.:
 #   ./deps ./harfbuzz ./libopenjp2  ./libjpegturbo ./libspng  ./nspr   ./postgresql    ./fribidi  ./poppler  ./pango  ./flex  ./graphviz  ./cairo > /tmp/1.dot && dot /tmp/1.dot -Tsvg > /tmp/1.svg && firefox /tmp/1.svg
 
+function normalise(f) {
+	sub(/.*\//, "", f);
+	if(f ~ /\./) return ""; # Les trucs à . ce ne sont pas des logiciels, ce sont des .patch, des .c, des util.machin.sh…
+	gsub(/-/, "_", f);
+	gsub(/^[0-9]/, "_&", f);
+	return f;
+}
 BEGIN {
 	print "digraph";
 	print "{";
 	for(i = 0; ++i < ARGC;)
 	{
-		f = ARGV[i];
-		sub(/.*\//, "", f);
+		f = normalise(ARGV[i]);
+		if(!f) continue;
 		fs[f] = 1;
 		print f";";
 	}
 }
 FNR == 1 {
-	f = FILENAME;
-	sub(/.*\//, "", f);
+	f = normalise(FILENAME);
 	delete deja;
 }
-/prerequis=/ {
+f && /prerequis=/ {
 	sub(/.*prerequis="/, "");
 	sub(/".*/, "");
 	split($0, ps, /[ +]+/);
 	for(p in ps)
+	{
+		ps[p] = normalise(ps[p]);
 		if(fs[ps[p]] && !deja[ps[p]])
 		{
 			deja[ps[p]] = 1;
 			print ps[p]" -> "f";";
 		}
+	}
 }
 END {
 	print "}";
