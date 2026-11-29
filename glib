@@ -73,6 +73,8 @@ v 2.89.2 || true
 v 2.89.4 || true
 v 2.90.0 || true
 v 2.90.1 || true
+v 2.90.2 || true
+v 2.91.0 || true
 
 # À FAIRE: faire marcher dtrace
 # À FAIRE: faire marcher sysprof
