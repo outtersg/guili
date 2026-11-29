@@ -46,7 +46,13 @@ GUILI_F_VERSION=".guili.version"
 #   Pour cela, un mécanisme de liens symboliques (calculés la première fois) permettrait de faire pointer sur le bon logiciel; ainsi .guili/curl<params d'invocation>-<version> pointerait sur ../curl<params calculés>-<version>
 DPOM()
 {
-	destiner
+	# Si on est embarqué par un surensemble, on s'y destine sagement.
+	# On suppose $prerequisPour et $GUILI_TEMOINS_ENCOURS cohérents.
+	case "$prerequisPour#$GUILI_TEMOINS_ENCOURS" in
+		?*"#:"*[!:]*) destiner "$GUILI_TEMOINS_ENCOURS" ;;
+		*)            destiner                          ;;
+	esac
+	
 	prerequis
 	obtenirEtAllerDansVersion
 	echo Corrections… >&2
