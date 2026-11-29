@@ -28,7 +28,7 @@ analyserParametresPour --pour wayfire "$@"
 
 # git: pour récupérer les extensions
 # openssl: pour httpfs
-prerequis="meson ninja pkgconfig \\ wayfire"
+prerequis="meson ninja pkgconfig \\ wayfire $prerequisPour"
 v 0.10.0 && modifs="linuxInput" || true
 v 0.11.2 || true
 
