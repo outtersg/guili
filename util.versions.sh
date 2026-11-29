@@ -177,24 +177,47 @@ filtrerVersions()
 }
 
 # expr sur numéro de version.
+# ex.:
+#   vexpr 1 2 3 +5
+#     1.2.8
+#   vexpr .. 1 2 3 # ..: limitation à majeure.mineure
+#     1.2
+#   vexpr .. 1 2 3 +1
+#     1.3
 # À FAIRE?: mutualiser avec vminplus1() dans go?
 vexpr()
 {
-	local v n
+	local v n encore
 	unset IFS
 	while [ $# -gt 0 ]
 	do
+		# . majeure, .. mineure, ... rustine, etc.
+		case "$1" in
+			*[!.]*) true ;;
+			.*)
+				encore="`printf $1 | wc -c`"
+				encore="`printf %d $encore`" # wc a fâcheuse tendance à ajouter des espaces en début de ligne.
+				shift
+				continue
+				;;
+		esac
+		
 		n=$1
 		shift
+		case "$encore" in [1-9]*) encore=$((encore-1)) ;; esac # On a avancé d'un cran dans la consommation des éléments, si une limite d'éléments a été posée.
 		while true
 		do
 			case "$1" in
 				+1) n=$((n+1)) ;;
 				-1) n=$((n-1)) ;;
 				[-+][0-9]*) eval "n=\$((n$1))" ;;
-				*) break ;;
+				*)
+					# Si on a commencé par une limitation (majeure, mineure, etc.) et qu'on a déjà atteint la profondeur désirée, on passe tout le reste.
+					# Dans tous les autres cas, on sort de cette boucle mangeuse d'éléments complémentaires, pour repasser dans la boucle principale: on tient un nouvel élément significatif à part entière.
+					case "$encore" in 0) true ;; *) break ;; esac
+					;;
 			esac
-			shift
+			shift || break
 		done
 		case "$v" in
 			"") v=$n ;;
