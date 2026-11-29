@@ -25,6 +25,9 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 . "$SCRIPTS/util.sh"
 
 analyserParametresPour --pour wayfire "$@"
+case "$version_wayfire" in ?*)
+	argVersion="$argVersion >= `IFS=. ; vexpr .. $version_wayfire` < `IFS=. ; vexpr .. $version_wayfire +1`"
+;; esac
 
 # git: pour récupérer les extensions
 # openssl: pour httpfs
