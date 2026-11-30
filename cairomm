@@ -29,6 +29,10 @@ prerequis="pkgconf+ig+-strict \\ libsigcxx cairo"
 v 1.10.0 || true
 v 1.14.0 && suffixe=xz && via=meson || true
 v 1.18.0 || true
+v 1.18.1 || true
+# "Les versions impaires sont instables". Est-ce toujours d'actualité?
+#v 1.19.0 || true
+#v 1.19.1 || true
 
 predestiner="$predestiner preoutils"
 
