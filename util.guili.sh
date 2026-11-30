@@ -179,7 +179,9 @@ exclusivementPrerequis()
 			PKG_CONFIG_PATH "$INSTALLS/libdata/pkgconfig" \
 			PKG_CONFIG_PATH "$INSTALLS/lib/pkgconfig" \
 			PKG_CONFIG_PATH "$INSTALLS/lib64/pkgconfig" \
+			ACLOCAL_PATH "$INSTALLS/share/aclocal" \
 			XDG_DATA_DIRS "$INSTALLS/share" \
+			CMAKE_PREFIX_PATH "$INSTALLS/lib/cmake" \
 			CMAKE_INCLUDE_PATH "$INSTALLS/include"
 	export DYLD_LIBRARY_PATH="$LD_LIBRARY_PATH"
 	export CMAKE_LIBRARY_PATH="$LD_LIBRARY_PATH"
