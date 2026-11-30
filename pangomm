@@ -29,7 +29,7 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 prerequis="pkgconf+ig+-strict mm-common \\ cairo"
 v 2.28.4 && v_cairomm=">= 1.2.2" && v_glibmm=">= 2.14.1" && v_pango=">= 1.23" || true
 
-predestiner="$predestiner preprerequis"
+predestiner="$predestiner preprerequis preoutils"
 
 preprerequis()
 {
@@ -46,12 +46,12 @@ archive="https://download.gnome.org/sources/$logiciel/`vmaj $version`/$logiciel-
 DPOM
 
 echo Configuration… >&2
-./configure --prefix="$dest"
+$configurer --prefix="$dest"
 
 echo Compilation… >&2
-make
+$construire
 
 echo Installation… >&2
-sudo make install
+$installer
 
 sutiliser
