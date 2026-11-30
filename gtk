@@ -27,8 +27,15 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 
 v 2.6.8 && prerequis="pkgconf+ig+-strict \\ glib libjpeg libpng libtiff atk >= 1.9 cairo pango+intro" || true
 v 2.24.13 && modifs="$modifs putainDeLibJPEGDeMacOSX" && remplacerPrerequis "atk >= 2.5.3" "gdk-pixbuf >= 2.26" "pango+intro >= 1.20 < 1.30" || true
-v 3.6.2 && via="meson" && remplacerPrerequis "pango+intro > 1.30" || true
+# sassc:
+#   à partir d'une certaine version (trouvé a minima en 3.24), gtk se dit "si je déniche un sassc, je recompile mes thèmes".
+#   à partir d'une autre version (vu en 4.24.1), il embarque sassc comme sous-projet et l'installe.
+#   à partir d'une autre version (4.25?), il ne l'embarque plus (préfère grass), mais continue à le chercher.
+#   mais s'il trouve celui compilé par la précédente version, c'est sans le libsass qui va avec. Donc il plante quand même.
+#   Donc on préfère qu'il bouffe un sassc bien compilé à part.
+v 3.6.2 && via="meson" && remplacerPrerequis "pango+intro > 1.30" && prerequis="libsass sassc \\ $prerequis" || true
 v 3.24.52 || true
+# À FAIRE: quelque part se passer d'atk, intégré à gtk depuis je ne sais quelle version.
 v 4.0.0 && modifs="$modifs sigsetjmpPointeur testDmaBuf" && prerequis="$prerequis glslc" || true
 v 4.22.5 || true
 v 4.24.1 || true
