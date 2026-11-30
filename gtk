@@ -39,6 +39,8 @@ v 3.24.52 || true
 v 4.0.0 && modifs="$modifs sigsetjmpPointeur testDmaBuf" && prerequis="$prerequis glslc" || true
 v 4.22.5 || true
 v 4.24.1 || true
+v 4.24.2 || true
+v 4.25.1 || true
 
 predestiner="$predestiner preoutils presortie"
 
