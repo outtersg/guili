@@ -20,11 +20,26 @@ BEGIN {
 			delete ARGV[i];
 			continue;
 		}
+		else if(ARGV[i] == "/")
+		{
+			ecarter = 1;
+			delete ARGV[i];
+			continue;
+		}
 		f = normalise(ARGV[i]);
 		if(!f) continue;
+		if(ecarter)
+		{
+			fs[f] = -1;
+			delete ARGV[i];
+		}
+		else
+		{
 		fs[f] = 1;
 		print f";";
+		}
 	}
+	ecarter = 0; # Les éventuels ajouts subséquents par l'option /r (récursif) ne seront évidemment pas écartées…
 }
 FNR == 1 {
 	f = normalise(FILENAME);
@@ -39,12 +54,12 @@ f && /prerequis=/ {
 		po = ps[p];
 		ps[p] = normalise(ps[p]);
 		pn = ps[p];
-		if(recursif && pn && !fs[pn] && system("test -f "po) == 0)
+		if(recursif && pn && !fs[pn] && !deja[pn] && system("test -f "po) == 0)
 		{
 			fs[pn] = 1;
 			ARGV[ARGC++] = po;
 		}
-		if(fs[ps[p]] && !deja[ps[p]])
+		if(fs[ps[p]] > 0 && !deja[ps[p]])
 		{
 			deja[ps[p]] = 1;
 			print ps[p]" -> "f";";
