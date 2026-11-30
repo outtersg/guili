@@ -24,8 +24,11 @@ set -e
 Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2" in [!/]*) s2="`dirname "$s"`/$s2" ;; esac ; s="$s2" ; done ; } ; SCRIPTS() { local s="`command -v "$0"`" ; [ -x "$s" -o ! -x "$0" ] || s="$0" ; case "$s" in */bin/*sh) case "`basename "$s"`" in *.*) true ;; *sh) s="$1" ;; esac ;; esac ; case "$s" in [!/]*) local d="`dirname "$s"`" ; s="`cd "$d" ; pwd`/`basename "$s"`" ;; esac ; Delibere ; s="`dirname "$s"`" ; Delibere ; SCRIPTS="$s" ; } ; SCRIPTS
 . "$SCRIPTS/util.sh"
 
-prerequis="make \\ atk glibmm mm-common"
+prerequis="atk glibmm mm-common"
+via=make
 v 2.22.6 || true
+
+predestiner="$predestiner preoutils"
 
 # Modifications
 
@@ -36,12 +39,12 @@ archive="https://github.com/GNOME/atkmm/archive/refs/tags/$version.tar.gz"
 DPOM
 
 echo Configuration… >&2
-./configure --prefix="$dest"
+$configurer --prefix="$dest"
 
 echo Compilation… >&2
-make
+$construire
 
 echo Installation… >&2
-sudo make install
+$installer
 
 sutiliser
