@@ -62,23 +62,6 @@ sigsetjmpPointeur()
 	filtrer gdk/loaders/gdkpng.c sed -e '/sigsetjmp/s/png_jmpbuf *([^)]*)/(struct _sigjmp_buf *)\&(&)[0]/g'
 }
 
-preoutils()
-{
-	case "$via" in
-		meson)
-			prerequis="meson ninja \\ $prerequis"
-			configurer="meson setup build --buildtype=release"
-			construire="ninja -C build"
-			installer="sudoku ninja -C build install"
-			;;
-		"")
-			configurer=./configure
-			construire=make
-			installer="sudoku make install"
-			;;
-	esac
-}
-
 presortie()
 {
 mac && optionsConf="--enable-quartz-backend --disable-x11-backend" || true
