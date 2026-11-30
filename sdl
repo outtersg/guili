@@ -36,28 +36,6 @@ predestiner="$predestiner preoutils"
 
 # Modifications
 
-preoutils()
-{
-	case "$via" in
-		cmake)
-			prerequis="cmake \\ $prerequis"
-			configurer=configurerCMake
-			construire="make -C build"
-			installer="sudoku make -C build install"
-			;;
-		"")
-			configurer=./configure
-			construire=make
-			installer="sudoku make install"
-			;;
-	esac
-}
-
-configurerCMake()
-{
-	cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$dest" $OPTIONS_CMAKE
-}
-
 # Variables
 
 vmaj() { unset IFS ; case "$1" in [01]) true ;; *) printf %s "$1" ;; esac ; }
