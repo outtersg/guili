@@ -48,6 +48,8 @@ FNR == 1 {
 f && /prerequis=/ {
 	sub(/.*prerequis="/, "");
 	sub(/".*/, "");
+	# À FAIRE: permettre d'inclure quand même les prérequis de construction, en court-circuitant la ligne suivante via un paramètre je ne sais quoi.
+	sub(/.*\\/, "");
 	split($0, ps, /[ +]+/);
 	for(p in ps)
 	{
