@@ -41,7 +41,7 @@ preprerequis()
 	done
 }
 
-archive="http://ftp.acc.umu.se/pub/gnome/sources/$logiciel/`vmaj $version`/$logiciel-$version.tar.xz"
+archive="https://download.gnome.org/sources/$logiciel/`vmaj $version`/$logiciel-$version.tar.xz"
 
 DPOM
 
