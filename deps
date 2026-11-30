@@ -4,7 +4,7 @@
 
 function normalise(f) {
 	sub(/.*\//, "", f);
-	if(f ~ /\./) return ""; # Les trucs à . ce ne sont pas des logiciels, ce sont des .patch, des .c, des util.machin.sh…
+	if(f ~ /[^-a-z0-9_]/) return ""; # Les trucs à . ce ne sont pas des logiciels, ce sont des .patch, des .c, des util.machin.sh…
 	gsub(/-/, "_", f);
 	gsub(/^[0-9]/, "_&", f);
 	return f;
@@ -14,6 +14,12 @@ BEGIN {
 	print "{";
 	for(i = 0; ++i < ARGC;)
 	{
+		if(ARGV[i] == "/r") # On prend des options à la DOS car les - sont interprétés (et éliminés) par awk.
+		{
+			recursif = 1;
+			delete ARGV[i];
+			continue;
+		}
 		f = normalise(ARGV[i]);
 		if(!f) continue;
 		fs[f] = 1;
@@ -30,7 +36,14 @@ f && /prerequis=/ {
 	split($0, ps, /[ +]+/);
 	for(p in ps)
 	{
+		po = ps[p];
 		ps[p] = normalise(ps[p]);
+		pn = ps[p];
+		if(recursif && pn && !fs[pn] && system("test -f "po) == 0)
+		{
+			fs[pn] = 1;
+			ARGV[ARGC++] = po;
+		}
 		if(fs[ps[p]] && !deja[ps[p]])
 		{
 			deja[ps[p]] = 1;
