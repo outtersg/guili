@@ -28,6 +28,8 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 # pkgconf non strict pour lui permettre d'aller chercher la dépendance libthai.pc à laquelle mon pango GuiLI s'est lié…
 prerequis="pkgconf+ig+-strict mm-common \\ cairo"
 v 2.28.4 && v_cairomm=">= 1.2.2" && v_glibmm=">= 2.14.1" && v_pango=">= 1.23" || true
+v 2.46.0 && via=meson || true
+v 2.58.0 || true
 
 predestiner="$predestiner preprerequis preoutils"
 
