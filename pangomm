@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # Copyright (c) 2005 Guillaume Outters
 # 
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,29 +21,29 @@
 
 set -e
 
-absolutiseScripts() { SCRIPTS="$1" ; echo "$SCRIPTS" | grep -q ^/ || SCRIPTS="`dirname "$2"`/$SCRIPTS" ; }
-calcScripts() { absolutiseScripts "`command -v "$1"`" "`pwd`/." ; while [ -h "$SCRIPTS" ] ; do absolutiseScripts "`readlink "$SCRIPTS"`" "$SCRIPTS" ; done ; SCRIPTS="`dirname "$SCRIPTS"`" ; }
-calcScripts "$0"
-. "$SCRIPTS/util.bash"
+Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2" in [!/]*) s2="`dirname "$s"`/$s2" ;; esac ; s="$s2" ; done ; } ; SCRIPTS() { local s="`command -v "$0"`" ; [ -x "$s" -o ! -x "$0" ] || s="$0" ; case "$s" in */bin/*sh) case "`basename "$s"`" in *.*) true ;; *sh) s="$1" ;; esac ;; esac ; case "$s" in [!/]*) local d="`dirname "$s"`" ; s="`cd "$d" ; pwd`/`basename "$s"`" ;; esac ; Delibere ; s="`dirname "$s"`" ; Delibere ; SCRIPTS="$s" ; } ; SCRIPTS
+. "$SCRIPTS/util.sh"
 
-logiciel=pangomm
-
+#prerequis="cairomm glibmm pango" # Commentaire pour que ./deps sache qui on va avoir en prérequis.
+# pkgconf non strict pour lui permettre d'aller chercher la dépendance libthai.pc à laquelle mon pango GuiLI s'est lié…
+prerequis="pkgconf+ig+-strict mm-common \\ cairo"
 v 2.28.4 && v_cairomm=">= 1.2.2" && v_glibmm=">= 2.14.1" && v_pango=">= 1.23" || true
 
-[ -z "$v_cairomm" ] || inclure cairomm "$v_cairomm"
-[ -z "$v_glibmm" ] || inclure glibmm "$v_glibmm"
-[ -z "$v_pango" ] || inclure pango "$v_pango"
+predestiner="$predestiner preprerequis"
+
+preprerequis()
+{
+	local l v
+	for l in cairomm glibmm pango
+	do
+		eval 'v="$v_'$l'"'
+		case "$v" in ?*) prerequis="$prerequis $l $v" ;; esac
+	done
+}
 
 archive="http://ftp.acc.umu.se/pub/gnome/sources/$logiciel/`vmaj $version`/$logiciel-$version.tar.xz"
 
-dest=$INSTALLS/$logiciel-$version
-
-[ -d "$dest" ] && exit 0
-
-obtenirEtAllerDansVersion
-
-echo Correction… >&2
-for modif in true $modifs ; do $modif ; done
+DPOM
 
 echo Configuration… >&2
 ./configure --prefix="$dest"
@@ -53,6 +53,5 @@ make
 
 echo Installation… >&2
 sudo make install
-sutiliser "$logiciel-$version"
 
-rm -Rf $TMP/$$
+sutiliser
