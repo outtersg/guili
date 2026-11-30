@@ -25,7 +25,7 @@ preoutils()
 	case "$via" in
 		meson*)
 			prerequis="$via ninja \\ $prerequis"
-			configurer="meson setup constr --buildtype=release"
+			configurer=mesonner
 			construire="ninja -C constr"
 			;;
 		cmake*)
@@ -44,6 +44,11 @@ preoutils()
 	installer="sudoku $construire install"
 }
 
+mesonner()
+{
+	meson setup constr --buildtype=release $OPTIONS_MESON "$@"
+}
+
 autoconfer()
 {
 	#   Mais attention, chaque logiciel a sa façon de faire: avoir quelque chose d'assez universel, et ceux qui sortent vraiment trop du lot n'ont qu'à surcharger autoconfer().
@@ -56,5 +61,5 @@ autoconfer()
 			autoreconf -f -i -W all
 		fi
 	fi
-	./configure "$@"
+	./configure $OPTIONS_CONF "$@"
 }
