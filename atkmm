@@ -27,10 +27,18 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 prerequis="atk glibmm mm-common"
 via=make
 v 2.22.6 || true
+v 2.36.0 && via=meson && modifs="$modifs detrouer" && prerequis="perl \\ $prerequis" || true
+v 2.36.4 || true
 
 predestiner="$predestiner preoutils"
 
 # Modifications
+
+detrouer()
+{
+	OPTIONS_MESON="$OPTIONS_MESON -Dmaintainer-mode=true -Dbuild-documentation=false"
+	cpan install XML::Parser # Mais pourquoi invoque-t-il un python qui invoque un perl qui veut du XML::Parser qui me ramène le monde entier?
+}
 
 # Variables
 
