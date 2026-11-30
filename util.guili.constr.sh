@@ -46,7 +46,15 @@ preoutils()
 
 autoconfer()
 {
-	# À FAIRE: si configure n'existe pas, le générer.
 	#   Mais attention, chaque logiciel a sa façon de faire: avoir quelque chose d'assez universel, et ceux qui sortent vraiment trop du lot n'ont qu'à surcharger autoconfer().
+	if [ ! -f configure ]
+	then
+		if [ -f autogen.sh ]
+		then
+			./autogen.sh
+		else
+			autoreconf -f -i -W all
+		fi
+	fi
 	./configure "$@"
 }
