@@ -49,6 +49,12 @@ mesonner()
 	meson setup constr --buildtype=release $OPTIONS_MESON "$@"
 }
 
+configurerCMake()
+{
+	# À FAIRE: il existe une option --config qui semble-t-il est une façon plus propre d'écrire -DCMAKE_INSTALL_PREFIX.
+	cmake -B constr -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$dest" $OPTIONS_CMAKE
+}
+
 autoconfer()
 {
 	#   Mais attention, chaque logiciel a sa façon de faire: avoir quelque chose d'assez universel, et ceux qui sortent vraiment trop du lot n'ont qu'à surcharger autoconfer().
