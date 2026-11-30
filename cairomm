@@ -28,6 +28,8 @@ prerequis="pkgconf+ig+-strict \\ libsigcxx cairo"
 v 1.10.0 || true
 v 1.18.0 || true
 
+predestiner="$predestiner preoutils"
+
 archive="http://cairographics.org/releases/$logiciel-$version.tar.gz"
 
 destiner
@@ -40,12 +42,12 @@ echo Correction… >&2
 for modif in true $modifs ; do $modif ; done
 
 echo Configuration… >&2
-./configure --prefix="$dest"
+$configurer --prefix="$dest"
 
 echo Compilation… >&2
-make
+$construire
 
 echo Installation… >&2
-sudo make install
+$installer
 
 sutiliser
