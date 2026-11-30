@@ -31,7 +31,7 @@ v 2.22.6 || true
 
 # Variables
 
-archive="http://ftp.acc.umu.se/pub/gnome/sources/$logiciel/`vmaj $version`/$logiciel-$version.tar.xz"
+archive="https://github.com/GNOME/atkmm/archive/refs/tags/$version.tar.gz"
 
 DPOM
 
