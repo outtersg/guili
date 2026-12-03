@@ -29,6 +29,7 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 # pkgconf non strict pour lui permettre d'aller chercher la dépendance libthai.pc à laquelle mon pango GuiLI s'est lié…
 # prerequis="glibmm pangomm gtk gdk-pixbuf atkmm" # Pour que deps voie nos vraies dépendances, qui n'apparaissent pas statiquement autrement que dans ce commentaire.
 prerequis="pkgconf+ig+-strict \\"
+modifs=vaVoirEnThailandeSiJYSuis
 v 2.6.3 && v_glibmm=">= 2.6" || true
 v 2.24.2 && v_glibmm=">= 2.28 < 2.35" && v_gtk="< 2.80" || true
 v 3.0.1 && v_glibmm=">= 2.28" || true
@@ -51,6 +52,13 @@ preprerequis()
 		eval 'v="$v_'$lv'"'
 		case "$v" in ?*) prerequis="$prerequis $l $v" ;; esac
 	done
+}
+
+vaVoirEnThailandeSiJYSuis()
+{
+	# Même avec un pkgconf non strict, je ne sais encore trop comment, il finit par aller chercher la quasi-intégralité de ses dépendances dans /usr/local/lib.
+	# Apparemment une de mes biblios intermédiaires (sur mon FreeBSD 15.0) a lié son .pc à libthai.pc (d'/usr/local), et si on ne lui donne pas les billes pour aller les rechercher, c'est toute la chaîne pkgconf gtk4 qui échoue; meson bascule alors sur une autre stratégie (aller chercher dans des chemins codés en dur?) qui récupère l'intégralité des biblios dans /usr/local plutôt que dans les GuiLI.
+	export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:/usr/local/libdata/pkgconfig"
 }
 
 # Variables
