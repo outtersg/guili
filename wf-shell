@@ -33,10 +33,30 @@ case "$version_wayfire" in ?*)
 # openssl: pour httpfs
 prerequis="meson ninja pkgconfig \\ wayfire glibmm gtkmm $prerequisPour"
 v 0.10.0 || true
+v 0.11.0 && modifs="$modifs pkgconf_sysSiBesoin,pam pasPam pasRacine" || true
 
 archive=https://github.com/WayfireWM/wf-shell/releases/download/v$version/wf-shell-$version.tar.xz
 
 # Modifications
+
+pasPam()
+{
+	if ! pkg-config pam
+	then
+		filtrer meson.build grep -v 'pam *='
+		# v 11
+		if [ -d src/locker ]
+		then
+			filtrer data/meson.build grep -v "install_data('wf-locker'"
+			filtrer src/meson.build grep -v "'locker'"
+		fi
+	fi
+}
+
+pasRacine()
+{
+	filtrer data/meson.build sed -E -e "s#(install_dir:) '/(etc/[^']*)'#\1 join_paths(get_option('prefix'), '\2')#"
+}
 
 # Préliminaires (destiner, prerequis, obtenir, modifs)
 
