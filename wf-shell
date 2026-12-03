@@ -24,12 +24,15 @@ set -e
 Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2" in [!/]*) s2="`dirname "$s"`/$s2" ;; esac ; s="$s2" ; done ; } ; SCRIPTS() { local s="`command -v "$0"`" ; [ -x "$s" -o ! -x "$0" ] || s="$0" ; case "$s" in */bin/*sh) case "`basename "$s"`" in *.*) true ;; *sh) s="$1" ;; esac ;; esac ; case "$s" in [!/]*) local d="`dirname "$s"`" ; s="`cd "$d" ; pwd`/`basename "$s"`" ;; esac ; Delibere ; s="`dirname "$s"`" ; Delibere ; SCRIPTS="$s" ; } ; SCRIPTS
 . "$SCRIPTS/util.sh"
 
+analyserParametresPour --pour wayfire "$@"
+case "$version_wayfire" in ?*)
+	argVersion="$argVersion >= `IFS=. ; vexpr .. $version_wayfire` < `IFS=. ; vexpr .. $version_wayfire +1`"
+;; esac
+
 # git: pour récupérer les extensions
 # openssl: pour httpfs
-prerequis="meson ninja pkgconfig \\ wayfire glibmm"
+prerequis="meson ninja pkgconfig \\ wayfire glibmm gtkmm $prerequisPour"
 v 0.10.0 || true
-
-analyserParametresPour --pour wayfire "$@"
 
 archive=https://github.com/WayfireWM/wf-shell/releases/download/v$version/wf-shell-$version.tar.xz
 
