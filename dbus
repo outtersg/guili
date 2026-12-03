@@ -28,7 +28,7 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 
 # zlib pour certains composants de glib, cf. explication dans ce dernier.
 v 1.0.2 && prerequis="expat zlib glib" || true
-v 1.15.0 && prerequis="meson pkgconfig \\ expat zlib glib" && modifs="commeToutLeMonde" || true
+v 1.15.0 && prerequis="meson pkgconfig \\ $prerequis" && modifs="commeToutLeMonde" || true
 v 1.16.0 || true
 v 1.16.2 || true
 
