@@ -38,14 +38,9 @@ archive=https://github.com/WayfireWM/wf-shell/releases/download/v$version/wf-she
 
 # Modifications
 
-destiner ":$destwayfire"
+# Préliminaires (destiner, prerequis, obtenir, modifs)
 
-prerequis
-
-obtenirEtAllerDansVersion
-
-echo Corrections… >&2
-for modif in true $modifs ; do "$modif" ; done
+DPOM
 
 echo Configuration… >&2
 meson setup build --prefix="$destwayfire"
