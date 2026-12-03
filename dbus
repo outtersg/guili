@@ -31,6 +31,7 @@ v 1.0.2 && prerequis="expat zlib glib" || true
 v 1.15.0 && prerequis="meson pkgconfig \\ $prerequis" && modifs="commeToutLeMonde" || true
 v 1.16.0 || true
 v 1.16.2 || true
+v 1.16.4 || true
 
 # Modifications
 
