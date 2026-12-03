@@ -141,3 +141,5 @@ sudoku -d /usr/local chown root:messagebus "$dest/libexec/dbus-daemon-launch-hel
 sudoku -d /usr/local chmod 4750 "$dest/libexec/dbus-daemon-launch-helper"
 
 sutiliser
+jaune "sudo chown root:messagebus $dest/libexec/dbus-daemon-launch-helper ; sudo chmod 4750 $dest/libexec/dbus-daemon-launch-helper" >&2
+jaune "Voir aussi comment récupérer les interfaces systèmes (/usr/local/share/dbus-1)." >&2
