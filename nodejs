@@ -32,6 +32,7 @@ v 6.9.1 && retirerModif neReconstruisPasTout cstds sansGold || true
 v 6.10.0 || true
 v 8.12.0 || true
 v 10.15.1 && virerPrerequis libexecinfo 'py2()' && prerequis="langcxx(14) python \\ $prerequis" && modifs="$modifs pasGArLd" || true
+v 26.14.0 || true
 
 archive="http://nodejs.org/dist/v$version/node-v$version.tar.gz"
 
