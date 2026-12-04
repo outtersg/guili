@@ -26,13 +26,14 @@ calcScripts() { absolutiseScripts "`command -v "$1"`" "`pwd`/." ; while [ -h "$S
 calcScripts "$0"
 . "$SCRIPTS/util.sh"
 
-v 0.10.33 && prerequis="libexecinfo py2()" && modifs="pasGcc" || true
-v 0.12.4 && prerequis="libexecinfo py2()" && modifs="pasGcc pthreadtInt doubleResult neReconstruisPasTout" || true
-v 5.3.0 && prerequis="libexecinfo py2()" && modifs="pasGcc cstds neReconstruisPasTout sansGold" || true
-v 6.9.1 && prerequis="libexecinfo py2()" && modifs="pasGcc" || true
-v 6.10.0 && prerequis="libexecinfo py2()" && modifs="pasGcc" || true
-v 8.12.0 && prerequis="libexecinfo py2()" && modifs="pasGcc" || true
-v 10.15.1 && prerequis="cpp14()" && modifs="$modifs pasGArLd" || true
+prerequis="make libexecinfo py2() \\"
+v 0.10.33 && modifs="pasGcc" || true
+v 0.12.4 && modifs="$modifs pthreadtInt doubleResult neReconstruisPasTout" || true
+v 5.3.0 && retirerModif pthreadtInt doubleResult && modifs="$modifs cstds sansGold" || true
+v 6.9.1 && retirerModif neReconstruisPasTout cstds sansGold || true
+v 6.10.0 || true
+v 8.12.0 || true
+v 10.15.1 && virerPrerequis libexecinfo 'py2()' && prerequis="langcxx(14) python \\ $prerequis" && modifs="$modifs pasGArLd" || true
 
 archive="http://nodejs.org/dist/v$version/node-v$version.tar.gz"
 
