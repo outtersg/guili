@@ -484,6 +484,7 @@ prerequisOpenssl --si-present # Quand même assez nécessaire pour aller cherche
 optionSi curl || true
 pg 3.3 $version || opSiPasPas xz || true # Pour éviter que lzma.py pète en No module named '_lzma' (utilisé entre autres par meson).
 pge $version 3 && OPTIONS_CONF="$OPTIONS_CONF --with-system-ffi" || true
+	optionSi bz/bzip2 || true # Notamment nodejs pète en library module '_bz2' was not found.
 }
 
 confOptims()
