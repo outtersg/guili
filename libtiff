@@ -42,6 +42,16 @@ v 4.7.0 || true
 v 4.7.1 || true
 v 4.7.2 || true
 
+predestiner="$predestiner prestations"
+
+prestations()
+{
+	# Le script va chercher tout seul des biblios (ex.: lzma, zstd), qu'il trouve parfois même lorsqu'on ne les lui a pas mis en prérequis.
+	# Le souci c'est qu'alors il ne les inclut pas dans le .guili.prerequis final, et que d'autres logiciels dépendants de nous échouent alors (ex.: gdk-pixbuf qui, si on lui a mis libtiff en prérequis, échoue le pkgconf dessus car incapable de trouver le liblzma.pc dont dépend libtiff).
+	opSiPasPas xz || true
+	opSiPasPas zstd || true
+}
+
 avecVersionScript()
 {
 	# Le configure détecte la capacité à exploiter l'option -Wl,--version-script=contest.map,
