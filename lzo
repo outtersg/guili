@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # Copyright (c) 2004,2008 Guillaume Outters
 # 
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,27 +21,20 @@
 
 set -e
 
-if [ "$SCRIPTS" = "" ] ; then SCRIPTS=`which "$0"` ; SCRIPTS=`dirname "$SCRIPTS"` ; echo "$SCRIPTS" | grep -q "^/" || SCRIPTS=`pwd`/"$SCRIPTS" ; fi
-. "$SCRIPTS/util.bash"
+Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2" in [!/]*) s2="`dirname "$s"`/$s2" ;; esac ; s="$s2" ; done ; } ; SCRIPTS() { local s="`command -v "$0"`" ; [ -x "$s" -o ! -x "$0" ] || s="$0" ; case "$s" in */bin/*sh) case "`basename "$s"`" in *.*) true ;; *sh) s="$1" ;; esac ;; esac ; case "$s" in [!/]*) local d="`dirname "$s"`" ; s="`cd "$d" ; pwd`/`basename "$s"`" ;; esac ; Delibere ; s="`dirname "$s"`" ; Delibere ; SCRIPTS="$s" ; } ; SCRIPTS
+. "$SCRIPTS/util.sh"
 
-logiciel=lzo
-
-version=2.03
+v 2.03 || true
 
 # Modifications
 
 # Variables
 
-dest="$INSTALLS/$logiciel-$version"
 archive="http://www.oberhumer.com/opensource/lzo/download/$logiciel-$version.tar.gz"
 
-[ -d "$dest" ] && exit 0
+# Prologue (destiner, prérequis, obtenir, modifs).
 
-echo Obtention et décompression… >&2
-obtenirEtAllerDansVersion
-
-echo Correction… >&2
-for modif in true $modifs ; do $modif ; done
+DPOM
 
 echo Configuration… >&2
 ./configure --prefix="$dest"
@@ -52,4 +45,4 @@ make
 echo Installation… >&2
 sudo make install
 
-sutiliser $logiciel-$version
+sutiliser
