@@ -46,17 +46,24 @@ preoutils()
 
 mesonner()
 {
+	case "$*" in *--prefix=*) true ;; *) set -- "$@" --prefix="$dest" ;; esac
 	meson setup constr --buildtype=release $OPTIONS_MESON "$@"
 }
 
 configurerCMake()
 {
+	local dest="$dest" p
+	for p in "$@"
+	do
+		case "$p" in --prefix=*) dest="`echo "$p" | cut -d = -f 2-`" ;; esac
+	done
 	# À FAIRE: il existe une option --config qui semble-t-il est une façon plus propre d'écrire -DCMAKE_INSTALL_PREFIX.
 	cmake -B constr -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$dest" $OPTIONS_CMAKE
 }
 
 autoconfer()
 {
+	case "$*" in *--prefix=*) true ;; *) set -- "$@" --prefix="$dest" ;; esac
 	#   Mais attention, chaque logiciel a sa façon de faire: avoir quelque chose d'assez universel, et ceux qui sortent vraiment trop du lot n'ont qu'à surcharger autoconfer().
 	if [ ! -f configure ]
 	then
