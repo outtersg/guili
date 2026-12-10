@@ -94,6 +94,7 @@ v 2026.08.30 && versionComplete="$version.984a75bf5d46f5e9d9eb9a176324d46771c5ff
 v 2026.09.19 && versionComplete="$version.14f9070.git" || true
 v 2026.09.28 && versionComplete="$version.a822472.git" || true
 v 2026.10.13 && versionComplete="$version.d85e86b.git" || true
+v 2026.11.28 && versionComplete="$version.a183c7b.git" || true
 
 # Modifications
 
