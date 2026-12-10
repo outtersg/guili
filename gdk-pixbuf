@@ -25,25 +25,27 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 . "$SCRIPTS/util.sh"
 
 v 2.26.5 && prerequis="python pkgconfig \\ glib libtiff libjpeg libpng" && modifs="putainDeLibJPEGDeMacOSX" || true
-v 2.42.10 && prerequis="python meson ninja pkgconfig \\ glib libtiff libjpeg libpng shared-mime-info gobject-introspection" && modifs="$modifs sansTests" || true
+v 2.42.10 && via=meson && prerequis="python meson ninja pkgconfig \\ glib libtiff libjpeg libpng shared-mime-info gobject-introspection" && modifs="$modifs sansTests" || true
 # À partir de glib 2.80, c'est glib elle-même qui fournit GModule-2.0.gir, sous réserve d'avoir l'option +intro
 v 2.43.5 && prerequis="$prerequis glycin >= 2" && remplacerPrerequis "glib+intro >= 2.80" && virerPrerequis gobject-introspection && predestiner="$predestiner avecOuSansGlycin" && modifs="$modifs sansDoc" || true
 v 2.44.4 || true
 v 2.44.6 || true
 v 2.44.8 || true
 
+predestiner="$predestiner preoutils"
+
 # Modifications
 
 avecOuSansGlycin()
 {
-	optionSi glycin || { virerPrerequis glycin ; OPTIONS_CONF="$OPTIONS_CONF -Dglycin=disabled" ; }
+	optionSi glycin || { virerPrerequis glycin ; OPTIONS_MESON="$OPTIONS_MESON -Dglycin=disabled" ; }
 }
 
 sansDoc()
 {
 	# En 2.43 est ajoutée l'option documentation en true par défaut (revient à false en 2.44).
 	# Mais elle requiert docgen qui requiert du git etc.
-	OPTIONS_CONF="$OPTIONS_CONF -Ddocumentation=false"
+	OPTIONS_MESON="$OPTIONS_MESON -Ddocumentation=false -Dman=false"
 }
 
 sansTests()
@@ -59,38 +61,17 @@ sansTests()
 
 archive="https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/archive/$version/gdk-pixbuf-$version.tar.bz2"
 
-destiner
+# Préliminaires (destiner, prerequis, obtenir, modifs)
 
-prerequis
-
-obtenirEtAllerDansVersion
-
-[ ! -f meson.build ] || parmeson=1
-
-echo Correction… >&2
-for modif in true $modifs ; do $modif ; done
+DPOM
 
 echo Configuration… >&2
-if [ -n "$parmeson" ]
-then
-	mkdir -p build
-	meson setup build --buildtype=release --prefix="$dest" -Dman=false $OPTIONS_CONF
-	cd build
-	make=ninja
-else
-./configure --prefix="$dest"
-	make=make
-fi
+$configurer
 
 echo Compilation… >&2
-$make
+$construire
 
 echo Installation… >&2
-if [ -n "$parmeson" ]
-then
-	sudokupy $make install
-else
-sudo make install
-fi
+$installer
 
 sutiliser
