@@ -52,3 +52,25 @@ postParamsCompil()
 		fi
 	done
 }
+
+# Essaie de recréer un environnement d'avant les GuiLI
+# Imparfait inverse d'exclusivementPrerequis().
+envSansGuili()
+{
+	IFS=:
+	_envSansGuili_dePATHer PATH $GUILI_PATHEXT
+	_envSansGuili_dePATHer LD_LIBRARY_PATH $LD_LIBRARY_PATH
+	unset IFS
+}
+
+_envSansGuili_dePATHer()
+{
+	local var="$1" ; shift
+	local c cs=
+	for c in "$@"
+	do
+		case "$c" in "$INSTALLS"*) continue ;; esac
+		cs="$cs$c$IFS"
+	done
+	eval $var='$cs'
+}
