@@ -33,6 +33,7 @@ v 2.44.6 || true
 v 2.44.8 || true
 
 predestiner="$predestiner preoutils"
+modifsPostInstall="$modifsPostInstall chargeursSys"
 
 # Modifications
 
@@ -55,6 +56,41 @@ sansTests()
 	# Est-ce mon install de shared-mime-info? Est-ce mon gdk-pixbuf qui a un support incomplet de PNG?
 	
 	filtrer meson.build grep -v "subdir('tests')"
+}
+
+chargeursSys()
+{
+	# En 2026, je n'arrive toujours pas via les GuiLI à avoir un rustc (qui est un gros fatras souhaitant réimplémenter de son côté tous les /usr/include/*.h de tous les systèmes, donc forcément n'est jamais ajusté au monde réel qui bouge sans eux).
+	# En conséquence, tous les chargeurs d'images via glycin, une biblio rust, ne peuvent être compilés.
+	# Pour éviter que le gdk-pixbuf GuiLI soit une régression par rapport à un installé par un système de paquets binaires (ex.: mon FreeBSD 15.0 perso),
+	# on va s'adjoindre les chargeurs avec lesquels lui vient.
+	
+	local biblios dBiblios="`"$dest/bin/gdk-pixbuf-query-loaders" | sed -e '/^# LoaderDir = /!d;s///'`"
+	case "$dBiblios" in "$dest/lib"/*) true ;; *) return 0 ;; esac
+	
+	bibliosExt=$(
+		envSansGuili
+		gdk-pixbuf-query-loaders 2> /dev/null | sed -E -e '/^".*\.so"$/!d;s/^"|"$//g' | while read f
+		do
+			[ -e "$dBiblios/`basename "$f"`" ] || echo "$f"
+			# À FAIRE: ne pas prendre non plus celles qui n'apparaissent pas dans le dossier dest, parce qu'elles ont été compilées en statique dans gdk-pixbuf elle-même.
+		done
+	)
+	case "$bibliosExt" in "") return 0 ;; esac
+	
+	cyan "Adjonction à $dBiblios des chargeurs système:"
+	gris "$bibliosExt" | sed -e 's/^/  /'
+	
+	# Pas $LD_LIBRARY_PATH, car le jeu des dépendances de dépendances nous plante lorsque la biblio va chercher des machins que nous n'avons pas en dépendance directe;
+	# ex.: libpixbufloader_svg.so → librsvg-2.so.2 → libcairo.so.2 → libfontconfig.so.1
+	#      or une libfontconfig.so.1 se trouve dans notre chemin, mais il s'agit d'une 2.14.1, sans les symboles qu'attend notre libpangocairo-1.0.so.0 (elle aussi dépendance indirecte), par exemple FcConfigSetDefaultSubstitute arrivée en fontconfig 2.17. Mais pourquoi n'a-t-il pas trouvé la 2.18 dans notre $LD_LIBRARY_PATH:$INSTALLS/lib?
+	#      Ce qu'il se passe est que notre $LD_LIBRARY_PATH inclut une glib 2.90 (dernière mouture), liée à gobject-introspection 1.86 (dernière mouture publiée: depuis GI 1.79 / glib 2.79, cette dernière prend de la distance avec GI, donc GI est publiée moins souvent), qui a été construite sur une cairo à l'époque 1.18.4 elle-même construite sur la dernière fontconfig que j'avais alors, la fameuse 2.14.
+	# Tentative initiale: --update-cache les biblios en question.
+	# Problème: elles étaient bien inscrites dans le cache, par contre ensuite un autre query-loaders ne renvoyait que la liste initiale.
+	#sudoku LD_LIBRARY_PATH="$INSTALLS/lib:/usr/local/lib" "$dest/bin/gdk-pixbuf-query-loaders" --update-cache $bibliosExt
+	# On préfère donc copier (le lien symbolique ne suffit pas: la biblio est bien détectée par l'--update-cache, mais non exploitée par gtk4-image-tool) les biblios tierces, puis --update-cache qui ira les lire dans le dossier persistent.
+	sudoku cp $bibliosExt "$dBiblios/"
+	sudoku LD_LIBRARY_PATH="$INSTALLS/lib:/usr/local/lib" "$dest/bin/gdk-pixbuf-query-loaders" --update-cache
 }
 
 # Variables
