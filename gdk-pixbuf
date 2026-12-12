@@ -74,4 +74,6 @@ $construire
 echo Installation… >&2
 $installer
 
+for modif in true $modifsPostInstall ; do IFS=, ; tifs $modif ; done
+
 sutiliser
