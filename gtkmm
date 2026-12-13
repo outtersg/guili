@@ -33,9 +33,10 @@ modifs=vaVoirEnThailandeSiJYSuis
 v 2.6.3 && v_glibmm=">= 2.6" || true
 v 2.24.2 && v_glibmm=">= 2.28 < 2.35" && v_gtk="< 2.80" || true
 v 3.0.1 && v_glibmm=">= 2.28" || true
-v 3.6.0 && v_glibmm=">= 2.34" && v_pangomm=">= 2.27.1" && v_gtk=">= 3.6" && v_cairomm=">= 1.9.2" && v_gdk_pixbuf=">= 2.22.1" && v_atkmm=">= 2.22.2" || true
+v 3.6.0 && v_glibmm=">= 2.34" && v_pangomm=">= 2.27.1 < 2.48" && v_gtk=">= 3.6 < 4" && v_cairomm=">= 1.9.2 < 1.16" && v_gdk_pixbuf=">= 2.22.1" && v_atkmm=">= 2.22.2 < 2.36" || true
 v 3.24.3 && via=meson || true
 v 3.24.11 || true
+v 4.0.0 && v_gtk=">= 4 < 5" && v_pangomm=">= 2.27.1" && v_cairomm=">= 1.9.2" && v_atkmm=">= 2.22.2" || true
 v 4.25.0 || true
 
 OPTIONS_CONF="--disable-examples --disable-demos"
@@ -46,7 +47,7 @@ predestiner="$predestiner preprerequis preoutils"
 preprerequis()
 {
 	local l v
-	for l in glibmm pangomm gtk gdk-pixbuf atkmm
+	for l in cairomm glibmm pangomm gtk gdk-pixbuf atkmm
 	do
 		case "$l" in *-*) lv="`echo "$l" | tr - _`" ;; *) lv="$l" ;; esac
 		eval 'v="$v_'$lv'"'
@@ -80,6 +81,8 @@ $configurer --prefix="$dest"
 
 echo Compilation… >&2
 $construire
+# Si pétage sur Couldn’t recognize the image file format for file ….png: se placer dans le dossier et lancer ninja.
+# A priori c'est parce que je n'ai pas inclus dans mes dépendances une des dépendances des chargeurs de gdk-pixbuf, appelé comme programme externe.
 
 echo Installation… >&2
 $installer
