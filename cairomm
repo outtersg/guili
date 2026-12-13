@@ -28,9 +28,11 @@ suffixe=gz
 prerequis="pkgconf+ig+-strict \\ libsigcxx cairo"
 v 1.10.0 || true
 v 1.14.0 && suffixe=xz && via=meson || true
+v 1.14.6 || true
 v 1.18.0 || true
 v 1.18.1 || true
 # "Les versions impaires sont instables". Est-ce toujours d'actualité?
+# Oui, car https://www.cairographics.org/cairomm/ parle de la 1.14 (ABI 1.0) et de la 1.16 (ABI 1.16), mais pas de la 1.15.
 #v 1.19.0 || true
 #v 1.19.1 || true
 
