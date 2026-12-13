@@ -24,10 +24,12 @@ set -e
 Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2" in [!/]*) s2="`dirname "$s"`/$s2" ;; esac ; s="$s2" ; done ; } ; SCRIPTS() { local s="`command -v "$0"`" ; [ -x "$s" -o ! -x "$0" ] || s="$0" ; case "$s" in */bin/*sh) case "`basename "$s"`" in *.*) true ;; *sh) s="$1" ;; esac ;; esac ; case "$s" in [!/]*) local d="`dirname "$s"`" ; s="`cd "$d" ; pwd`/`basename "$s"`" ;; esac ; Delibere ; s="`dirname "$s"`" ; Delibere ; SCRIPTS="$s" ; } ; SCRIPTS
 . "$SCRIPTS/util.sh"
 
-prerequis="atk glibmm mm-common"
+prerequis="mm-common"
 via=make
-v 2.22.6 || true
-v 2.36.0 && via=meson && modifs="$modifs detrouer" && prerequis="perl \\ $prerequis" || true
+v 2.22.6 && prerequis="atk < 2.36 glibmm < 2.68" || true
+v 2.28.1 && via=meson && modifs="$modifs detrouer" && prerequis="perl \\ $prerequis" || true
+v 2.28.5 || true
+v 2.36.0 && remplacerPrerequis atk glibmm || true
 v 2.36.4 || true
 
 predestiner="$predestiner preoutils"
