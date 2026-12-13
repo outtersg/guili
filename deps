@@ -13,6 +13,10 @@ function normalise(f) {
 	return f;
 }
 BEGIN {
+	invocation = "# deps";
+	for(i = 0; ++i < ARGC;) invocation = invocation" "ARGV[i];
+	l(invocation);
+	
 	print "digraph";
 	print "{";
 	for(i = 0; ++i < ARGC;)
