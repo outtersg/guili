@@ -20,6 +20,13 @@ BEGIN {
 		if(ARGV[i] == "/o")
 		{
 			sortie = ARGV[i + 1];
+			if(sortie !~ /\.dot$/)
+			{
+				typeSortie = sortie;
+				sub(/.*\./, "", typeSortie);
+				sortieDefinitive = sortie;
+				sortie = sortie".dot";
+			}
 			++i;
 		}
 	
@@ -95,4 +102,6 @@ END {
 	l("}");
 	if(sortie)
 		close(sortie);
+	if(sortieDefinitive)
+		system("dot "sortie" -T"typeSortie" -o "sortieDefinitive);
 }
