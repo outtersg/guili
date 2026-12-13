@@ -3,6 +3,9 @@
 #   ./deps ./harfbuzz ./libopenjp2  ./libjpegturbo ./libspng  ./nspr   ./postgresql    ./fribidi  ./poppler  ./pango  ./flex  ./graphviz  ./cairo > /tmp/1.dot && dot /tmp/1.dot -Tsvg > /tmp/1.svg && firefox /tmp/1.svg
 
 function l(chaine) {
+	if(sortie)
+		print chaine > sortie;
+	else
 	print chaine;
 }
 function normalise(f) {
@@ -13,6 +16,13 @@ function normalise(f) {
 	return f;
 }
 BEGIN {
+	for(i = 0; ++i < ARGC;)
+		if(ARGV[i] == "/o")
+		{
+			sortie = ARGV[i + 1];
+			++i;
+		}
+	
 	invocation = "# deps";
 	for(i = 0; ++i < ARGC;) invocation = invocation" "ARGV[i];
 	l(invocation);
@@ -25,6 +35,12 @@ BEGIN {
 		{
 			recursif = 1;
 			delete ARGV[i];
+			continue;
+		}
+		else if(ARGV[i] == "/o")
+		{
+			delete ARGV[i];
+			delete ARGV[++i];
 			continue;
 		}
 		else if(ARGV[i] == "/")
@@ -77,4 +93,6 @@ f && /prerequis=/ {
 }
 END {
 	l("}");
+	if(sortie)
+		close(sortie);
 }
