@@ -28,11 +28,14 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 
 via=make
 v 2.6.1 && prerequis="glib >= @v_maj" || true
-v 2.28.2 && modifs="putainDeLibJPEGDeMacOSX" && prerequis="pkgconfig \\ libsigcxx >= 2 $prerequis" || true
+v 2.28.2 && modifs="putainDeLibJPEGDeMacOSX" && prerequis="pkgconfig \\ libsigcxx >= 2 < 3 $prerequis" || true
 v 2.32.0 || true
 v 2.34.1 || true
 # À FAIRE: en réalité les autoconf existent encore, même en 2.90, mais avec juste le configure.ac. On pourrait avoir config=autogenEtConfigure.
 v 2.64.0 && via=meson || true
+v 2.66.10 || true
+# Changement d'ABI en 2.68 (glibmm-2.68.pc).
+v 2.68.0 && remplacerPrerequis "libsigcxx >= 2" || true
 v 2.90.0 || true
 
 predestiner="$predestiner prevglib preoutils"
