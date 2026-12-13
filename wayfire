@@ -69,7 +69,7 @@ echo Corrections… >&2
 for modif in true $modifs ; do IFS=, ; tifs $modif ; done
 
 echo Configuration… >&2
-meson setup build --prefix="$dest"
+meson setup build --prefix="$dest" -Duse_system_wfconfig=disabled # Comme vu dans wf-install, pour être sûrs d'utiliser une libwf-config.so compilée spécialement pour nous.
 
 echo Compilation… >&2
 cd build
