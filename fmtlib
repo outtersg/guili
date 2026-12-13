@@ -27,6 +27,7 @@ Delibere() { local s2 ; while [ -h "$s" ] ; do s2="`readlink "$s"`" ; case "$s2"
 prerequis="cmake \\"
 v 11.2.0 && modifs="clang21" || true
 v 12.1.0 && retirerModif clang21 || true
+v 12.2.1 || true
 
 # Modifications
 
