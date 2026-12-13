@@ -17,8 +17,8 @@ BEGIN {
 	for(i = 0; ++i < ARGC;) invocation = invocation" "ARGV[i];
 	l(invocation);
 	
-	print "digraph";
-	print "{";
+	l("digraph");
+	l("{");
 	for(i = 0; ++i < ARGC;)
 	{
 		if(ARGV[i] == "/r") # On prend des options à la DOS car les - sont interprétés (et éliminés) par awk.
@@ -43,7 +43,7 @@ BEGIN {
 		else
 		{
 		fs[f] = 1;
-		print f";";
+			l(f";");
 		}
 	}
 	ecarter = 0; # Les éventuels ajouts subséquents par l'option /r (récursif) ne seront évidemment pas écartées…
@@ -71,10 +71,10 @@ f && /prerequis=/ {
 		if(fs[ps[p]] > 0 && !deja[ps[p]])
 		{
 			deja[ps[p]] = 1;
-			print ps[p]" -> "f";";
+			l(ps[p]" -> "f";");
 		}
 	}
 }
 END {
-	print "}";
+	l("}");
 }
