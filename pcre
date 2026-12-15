@@ -47,6 +47,7 @@ v 10.46 || true
 v 10.47 || true
 v 10.48 || true
 v 10.49 || true
+v 10.50 || true
 
 if option cxx
 then
