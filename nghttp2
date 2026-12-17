@@ -34,6 +34,8 @@ v 1.65.0 || true
 v 1.69.0 || true
 v 1.71.0 || true
 
+# À FAIRE: voir les autres dépendances. Le configure cherche brotli, libtcp2, libhttp3, etc.
+
 archive="https://github.com/nghttp2/nghttp2/releases/download/v$version/nghttp2-$version.tar.gz"
 
 # Modifications
