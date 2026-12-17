@@ -109,6 +109,18 @@ _prerequis()
 			esac
 			;;
 	esac
+	# À FAIRE: implémenter du ou
+	#   si on tombe sur ( l1 >= x || l2 >= y l3 >= z ) on évalue indépendamment la meilleure proposition pour chaque côté du où (c-à-d qu'on va chercher pour chaque côté la dernière version de chaque logiciel demandé).
+	#   si un prérequis d'un côté n'est pas trouvé, tout le côté est éliminé
+	#   ensuite pour chaque côté on repère tous les .complet
+	#   on prend ensuite le plus ancien des .complet de chaque côté
+	#   on compare ces + anciens
+	#   on prend le + récent
+	#   on choisit ce côté (À FAIRE: départage sur la 2nde + anc)
+	#   si aucun .complet, on prend la partie la + à gauche
+	# À FAIRE: implémenter les logiciel @v_logiciel ou alors ?logiciel (à voir si deps saura prendre en compte).
+	#   Plusieurs GuiLI le font déjà indépendamment; généraliser
+	#   Si $v_logiciel est vide, alors on fait sauter carrément la directive
 	# Initialement on pondait dans un fichier, sur lequel on faisait un while read requis versionRequis ; do … ; done < $TMP/$$/temp.prerequis
 	# (ce < après le done pour ne pas faire un cat $TMP/$$/temp.prerequis | while, qui aurait exécuté le while dans un sous-shell donc ne modifiant pas nos variables)
 	# Problème: sous certains Linux, lorsque prerequerir() donne lieu à la compil d'un logiciel (car non encore présent sur la machine), mystérieusement le prochain tour de boucle renvoie false (comme si le prerequerir avait fait un fseek($TMP/$$/temp.prerequis, 0, SEEK_END).
