@@ -43,9 +43,17 @@ archive="https://github.com/ngtcp2/ngtcp2/releases/download/v$version/ngtcp2-$ve
 
 prestations()
 {
-	#optionSi ev/libevent || true # À FAIRE: c'est libev, pas libevent
+	# Propose aussi la libev comme prérequis. Sauf que (on l'apprend en lisant le CMakeLists.txt) c'est uniquement pour lancer les exemples. Qui apparemment ne sont pas adaptés à FreeBSD (plantent sur des constantes définies dans ip.h, bien présent sur mon serveur).
+	# Et de fait on est même obligés de l'écarter, sans quoi il est capable de le trouver même si on ne l'a pas dans nos prérequis.
+	#optionSi ev/libev || true
+	modifs="$modifs sansLibEv"
 	optionSi http3/nghttp3 || true
 	optionSi brotli || true
+}
+
+sansLibEv()
+{
+	filtrer CMakeLists.txt grep -v 'find_package(Libev'
 }
 
 # Variables
