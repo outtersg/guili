@@ -117,4 +117,6 @@ $make
 echo Installation… >&2
 sudoku $make install
 
+case "`pwd`" in */build) cd .. ;; esac # Pour que le ménage soit fait à la racine (sources), et non pas seulement sur les artefacts de construction.
+
 sutiliser
