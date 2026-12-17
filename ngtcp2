@@ -35,9 +35,18 @@ v 1.22.1 || true
 v 1.23.0 || true
 v 1.26.0 || true
 
+predestiner="$predestiner prestations"
+
 archive="https://github.com/ngtcp2/ngtcp2/releases/download/v$version/ngtcp2-$version.tar.gz"
 
 # Modifications
+
+prestations()
+{
+	#optionSi ev/libevent || true # À FAIRE: c'est libev, pas libevent
+	optionSi http3/nghttp3 || true
+	optionSi brotli || true
+}
 
 # Variables
 
