@@ -66,10 +66,14 @@ v 4.2.3 || true
 v 4.2.4 || true
 v 4.2.5 || true
 v 4.2.8 || true
+v 4.2.9 || true
 v 4.3.1 || true
 v 4.3.2 || true
 v 4.3.5 || true
+v 4.3.7 || true
 v 4.4.3 || true
+v 4.4.6 || true
+v 4.5.1 || true
 fi
 
 predestiner="$predestiner pre_choixLibuv"
